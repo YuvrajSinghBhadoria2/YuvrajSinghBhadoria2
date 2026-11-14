@@ -57,11 +57,11 @@ PyTorch • torch.compile • Hugging Face • Speculative Decoding (EAGLE3) •
 |---------|----|--------|--------|
 | vLLM | [#57035](https://github.com/vllm-project/vllm/pull/57035) | Treat `max_tokens` as an output upper bound, not an input-space reservation | Merged |
 | vLLM | [#63479](https://github.com/vllm-project/vllm/pull/63479) | MoE tensor-parallel collective optimization via output-projection sharding | Submitted |
-| vLLM | #63798 | Sliding-window prefix cache fix (right-expansion for stride-based probing) | Submitted |
-| vLLM | #64912 | Triton MoE fix: naive block assignment only at batch=1 (8-52% decode speedup on bandwidth-limited GPUs) | Submitted |
+| vLLM | [#63798](https://github.com/vllm-project/vllm/pull/63798) | Sliding-window prefix cache fix (right-expansion for stride-based probing) | Submitted |
+| vLLM | [#64912](https://github.com/vllm-project/vllm/pull/64912) | Triton MoE fix: naive block assignment only at batch=1 (8-52% decode speedup on bandwidth-limited GPUs) | Submitted |
 | rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556) | FP4 (E2M1) KV-cache rows, token-agreement metric, and measured KV-cache results | Merged |
 | llama.cpp | [#31291](https://github.com/ggml-org/llama.cpp/pull/31291) | FP4 E2M1 KV-cache quantization targeting Blackwell | Submitted |
-| KTransformers | #2259, #2261, #2262, #2263, #2265, #2267 | AVX2 FP8 / INT4 MoE kernels, MXFP4 / MXFP8 / RAWINT4 conversion, macOS CPU detection, MoE wrapper fixes | Submitted |
+| KTransformers | [#2259](https://github.com/kvcache-ai/ktransformers/pull/2259), [#2261](https://github.com/kvcache-ai/ktransformers/pull/2261), [#2262](https://github.com/kvcache-ai/ktransformers/pull/2262), [#2263](https://github.com/kvcache-ai/ktransformers/pull/2263), [#2265](https://github.com/kvcache-ai/ktransformers/pull/2265), [#2267](https://github.com/kvcache-ai/ktransformers/pull/2267) | AVX2 FP8 / INT4 MoE kernels, MXFP4 / MXFP8 / RAWINT4 conversion, macOS CPU detection, MoE wrapper fixes | Submitted |
 
 ---
 
