@@ -42,8 +42,7 @@ Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU
 | vLLM | [#57035](https://github.com/vllm-project/vllm/pull/57035) — treat `max_tokens` as an output upper bound, not an input-space reservation | Merged |
 | LightLLM | [#1547](https://github.com/ModelTC/LightLLM/pull/1547) — guard `thinker_config` text-config lookup | Merged |
 | rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556) — FP4 (E2M1) KV-cache rows, token-agreement metric, measured KV-cache results | Merged |
-| vLLM | [#62873](https://github.com/vllm-project/vllm/pull/62873), [#63479](https://github.com/vllm-project/vllm/pull/63479), [#63798](https://github.com/vllm-project/vllm/pull/63798) — grammar-masked draft logits, TP MoE collective sharding, sliding-window prefix-cache fix | Closed after review |
-| KTransformers | [#2259](https://github.com/kvcache-ai/ktransformers/pull/2259), [#2261](https://github.com/kvcache-ai/ktransformers/pull/2261), [#2263](https://github.com/kvcache-ai/ktransformers/pull/2263), [#2262](https://github.com/kvcache-ai/ktransformers/pull/2262), [#2265](https://github.com/kvcache-ai/ktransformers/pull/2265), [#2267](https://github.com/kvcache-ai/ktransformers/pull/2267) — AVX2 FP8/INT4 MoE kernels, MXFP4/MXFP8/RAWINT4 conversion, macOS CPU detection, MoE fixes | 3 open · 3 closed |
+| KTransformers | [#2259](https://github.com/kvcache-ai/ktransformers/pull/2259), [#2261](https://github.com/kvcache-ai/ktransformers/pull/2261), [#2263](https://github.com/kvcache-ai/ktransformers/pull/2263) — macOS CPU feature detection, MoE wrapper fix, expert discovery fix | Open |
 
 ## Writing
 
