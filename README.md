@@ -1,99 +1,72 @@
 # Yuvraj Singh Bhadoria
-LLM Inference Optimization Engineer: kernels, serving, and quantization for production LLM systems.
+
+**LLM Inference & GPU Kernel Engineer** · Gurgaon, India · open to remote/global roles
+
+I work on making LLM serving faster, cheaper, and measurable — from Triton/CUDA kernels and KV-cache paths to from-scratch CPU inference engines. 4+ years across production ML, LLM serving, and GPU performance work. Merged upstream fixes in **vLLM**, **LightLLM**, and **rekursiv-ai/priml**.
+
+[LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
+
+**Stack:** Python, C/C++, CUDA, Triton, PyTorch · vLLM, SGLang, TensorRT-LLM, llama.cpp · PagedAttention, continuous batching, KV-cache, speculative decoding, FP8/INT8/INT4 · Nsight Systems/Compute, roofline analysis, Kubernetes/Docker.
 
 ---
 
-## Work That Matters
+## Selected Work
 
-| Project | What It Is | Stack | Result |
-|---------|------------|-------|--------|
-| **[Triton Attention Kernels](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels)** | Fused FA2-style prefill, split-KV flash decoding, and paged-KV attention (GQA-aware), verified against PyTorch SDPA from 1K to 16K context | Triton, Nsight Compute, NVIDIA T4 | ~10× less prefill memory than naive attention at 4K (4.46 GB to 0.44 GB); decode 1.14 to 0.40 ms at 1K context (1 to 32 KV splits) |
-| **[Grammar-Aware Speculative Decoding](https://github.com/YuvrajSinghBhadoria2/grammar-spec-decode)** | Masks EAGLE3 draft logits with the xgrammar bitmask so speculation survives JSON schemas | vLLM 0.11.2, xgrammar 0.1.25, EAGLE3, Qwen2.5-7B, A100 | Acceptance 1.44 to 1.97 tokens per proposal (+36.5%); TPOT up to 1.19× vs unmasked |
-| **[LLM Serving Performance: Roofline to SLO](https://github.com/YuvrajSinghBhadoria2/vllm-inference-profiling)** | Roofline analysis of vLLM serving on A100 80GB and 2×T4 (TP-2) | vLLM 0.7.3, A100-SXM4-80GB, Qwen2.5-7B | Prefill 84% MFU at 8K; decode at 60% of HBM peak; 18 of 26 ms/step was CPU engine overhead at concurrency 64 |
-| **[FP4 KV-Cache for llama.cpp](https://github.com/YuvrajSinghBhadoria2/fp4-kvcache-llama-cpp)** (design / prototype) | ~3.5× KV compression targeting Blackwell via FP4 E2M1 + MXFP4 conversion for native FP4 MMA | CUDA, PTX, MXFP4, llama.cpp internals | ~1152 vs 4096 B/token (~3.5×); FP16-dequantize fallback runs at ~40-60% of FP16 speed; native FP4 throughput projected (simulated), hardware validation pending. |
-| **[Speculative Decoding Engine](https://github.com/YuvrajSinghBhadoria2/speculative-decoding-engine)** | From-scratch n-gram + EAGLE-style drafters with distribution-preserving verification | Python, PyTorch | 1.5-2× speedup train-free; 2-3× with a trained drafter |
-| **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** | CPU-first optimizer with honest benchmarking, quantization quality auditing, and GPU-worthiness estimation | Python, llama.cpp, vLLM | Catches false wins from noise; emits deploy-ready configs |
-| **[Flash Attention Benchmark](https://github.com/YuvrajSinghBhadoria2/flash-attention-triton-cuda-benchmark)** | Reproducible, roofline-grounded comparison: Triton vs CUDA vs SDPA | Triton, CUDA, Nsight Compute | Benchmark methodology reused across projects |
+| Project | What it is | Evidence |
+|---|---|---|
+| **[Triton Attention Kernels](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels)** | Fused FlashAttention-2-style prefill, split-KV flash decoding, and paged-KV attention (GQA-aware), validated against PyTorch SDPA from 1K to 16K context. | ~10.2× less prefill memory at 4K (4.46 GB → 0.44 GB); split-KV decode 1.14 ms → 0.40 ms on T4; naive attention OOMs at 8K. |
+| **[Grammar-Aware Speculative Decoding](https://github.com/YuvrajSinghBhadoria2/grammar-spec-decode)** | Diagnosed why speculative decoding collapses under JSON-schema constraints and fixed it by masking EAGLE3 draft logits with the xgrammar bitmask. | Acceptance 1.44 → 1.97 tokens/proposal (+36.5%); TPOT up to 1.31× vs unmasked; restores output validity on hard schemas. |
+| **[LLM Serving Performance: Roofline to SLO](https://github.com/YuvrajSinghBhadoria2/vllm-inference-profiling)** | Roofline-to-SLO profiling of vLLM serving for Qwen2.5-7B on A100 80GB. | Prefill 84% MFU at 8K; decode 12.5 ms ITL (~60% of HBM peak); at concurrency 64, 18 of 26 ms/step was CPU engine overhead. |
+| **[Ternary](https://github.com/YuvrajSinghBhadoria2/ternary)** | From-scratch BitNet b1.58 2B inference engine in C + AVX2: GGUF I2_S parser, ternary GEMV, full transformer forward pass, no PyTorch/ggml/GPU. | 13.79 tok/s on i7-9750H; 16.24 GB/s effective (~85% of measured DRAM wall); parity `r=1.000000000000`, max \|Δ\|=4.77e-7. |
+| **[Torchless](https://github.com/YuvrajSinghBhadoria2/torchless)** | From-scratch CPU AVX2 Q8_0/Q4_0 decode engine in ~1k lines of C, no torch/ggml/BLAS. | 64/64 and 62/64 greedy-parity checks; ~1.10–1.16× vs llama.cpp CPU (135M); Q4_0 1.60× over Q8_0. |
 
----
+Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU-first inference optimizer with honest benchmarking (91 tests, PyPI); **[speculative-decoding-engine](https://github.com/YuvrajSinghBhadoria2/speculative-decoding-engine)** — distribution-preserving speculative decoding with n-gram drafting.
 
-## Measured Results
+## Benchmarks
 
-| Metric | Baseline | Optimized | Method |
-|--------|----------|-----------|--------|
-| KV-cache memory | 4096 B/token (FP16) | ~1152 B/token (~3.5×) | FP4 E2M1 quantization (prototype) |
-| Prefill memory, 4K context | 4.46 GB (naive attention) | 0.44 GB (~10× less) | Triton FA2 online softmax; naive attention runs out of memory at 8K |
-| Decode latency, 1K context | 1.14 ms (1 KV split) | 0.40 ms (~2.8×) | Split-KV flash decoding, 32 splits |
-| Decode latency vs PyTorch SDPA (T4) | 1.0× (SDPA) | 0.78× at 2K; 1.16 to 1.34× at 4K-16K | Triton split-KV decode; faster only at 2K, slower at longer context |
-| Speculative decoding under JSON schema | 0.97× (unmasked EAGLE3 vs no speculation) | Acceptance 1.44 to 1.97 tokens/proposal; TPOT up to 1.19× vs unmasked | xgrammar bitmask on draft logits (batch=1, K=5, 12 agentic prompts) |
-| A100 80GB serving (vLLM) | n/a | Prefill 84% MFU at 8K; decode 12.5 ms ITL (60% of HBM peak) | Roofline analysis |
-| 2×T4 TP-2, Qwen2.5-7B | n/a | TTFT p50/p99 60.5 / 78.9 ms; TPOT 51.7 ms | 100 streaming requests × 128 tokens |
-| Speculative decoding (own engine) | 1.0× | 1.5-2× | n-gram drafter + rejection sampling |
-| CPU llama.cpp decode | baseline | ~4× faster | Thread, quantization and batch tuning |
+| Metric | Baseline | Result | Context |
+|---|---:|---:|---|
+| Prefill memory, 4K context | 4.46 GB (naive) | 0.44 GB (~10.2× less) | Triton FA2-style prefill, T4 |
+| Decode latency, 1K context | 1.14 ms (1 split) | 0.40 ms | Split-KV flash decoding, 32 splits, T4 |
+| Spec decode under JSON schema | 0.97× vs no-spec | 1.44 → 1.97 accept/proposal; up to 1.31× TPOT | xgrammar-masked EAGLE3, A100 80GB |
+| vLLM serving, Qwen2.5-7B | — | 84% MFU prefill @8K; 12.5 ms ITL decode (~60% HBM) | A100 80GB, roofline analysis |
+| BitNet b1.58 CPU decode | — | 13.79 tok/s; 16.24 GB/s; ~85% DRAM wall | i7-9750H, 1.18 GB/token |
+| CPU decode vs llama.cpp | llama.cpp | ~1.10–1.16× (135M); Q4_0 1.60× over Q8_0 | Torchless, C + AVX2, 4 threads |
 
----
+> **Hardware context:** kernel benchmarks on NVIDIA T4; serving and speculative-decoding experiments on A100 80GB and 2×T4; CPU engines on an i7-9750H. Results are measured unless marked otherwise.
 
-## Technical Stack
+## Open Source
 
-**Kernels & Quantization**
-CUDA • PTX (MMA) • Triton • ROCm • FP4 E2M1 • MXFP4 • UE8M0 • FlashAttention-2 • Paged Attention • Split-KV
-
-**Frameworks & Serving**
-vLLM • SGLang • TensorRT-LLM • llama.cpp • NCCL • Ray Serve • FastAPI • Docker • Kubernetes
-
-**Profiling & Methodology**
-Nsight Systems / Compute • Roofline Analysis • Memory Bandwidth Optimization • Quantization Quality Auditing • Reproducible Benchmarking
-
-**Core ML**
-PyTorch • torch.compile • Hugging Face • Speculative Decoding (EAGLE3) • GQA • KV-Cache Management • Prefix Caching
-
-> **Hardware context:** Kernel benchmarks were run on an NVIDIA T4. Serving and speculative-decoding experiments used an A100 80GB and 2×T4. The FP4 KV-cache work is a design/prototype pending Blackwell hardware access.
-
----
-
-## Open Source Contributions
-
-| Project | PR | Change | Status |
-|---------|----|--------|--------|
-| vLLM | [#57035](https://github.com/vllm-project/vllm/pull/57035) | Treat `max_tokens` as an output upper bound, not an input-space reservation | Merged |
-| vLLM | [#62873](https://github.com/vllm-project/vllm/pull/62873) | Opt-in `grammar_mask_draft_logits`: apply the request grammar bitmask to draft logits in speculative decoding | Submitted |
-| vLLM | [#63479](https://github.com/vllm-project/vllm/pull/63479) | MoE tensor-parallel collective optimization via output-projection sharding | Submitted |
-| vLLM | [#63798](https://github.com/vllm-project/vllm/pull/63798) | Sliding-window prefix cache fix (right-expansion for stride-based probing) | Submitted |
-| rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556) | FP4 (E2M1) KV-cache rows, token-agreement metric, and measured KV-cache results | Merged |
-| KTransformers | [#2259](https://github.com/kvcache-ai/ktransformers/pull/2259), [#2261](https://github.com/kvcache-ai/ktransformers/pull/2261), [#2262](https://github.com/kvcache-ai/ktransformers/pull/2262), [#2263](https://github.com/kvcache-ai/ktransformers/pull/2263), [#2265](https://github.com/kvcache-ai/ktransformers/pull/2265), [#2267](https://github.com/kvcache-ai/ktransformers/pull/2267) | AVX2 FP8 / INT4 MoE kernels, MXFP4 / MXFP8 / RAWINT4 conversion, macOS CPU detection, MoE wrapper fixes | Submitted |
-
----
+| Project | Contribution | Status |
+|---|---|---|
+| vLLM | [#57035](https://github.com/vllm-project/vllm/pull/57035) — treat `max_tokens` as an output upper bound, not an input-space reservation | Merged |
+| LightLLM | [#1547](https://github.com/ModelTC/LightLLM/pull/1547) — guard `thinker_config` text-config lookup | Merged |
+| rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556) — FP4 (E2M1) KV-cache rows, token-agreement metric, measured KV-cache results | Merged |
+| vLLM | [#62873](https://github.com/vllm-project/vllm/pull/62873), [#63479](https://github.com/vllm-project/vllm/pull/63479), [#63798](https://github.com/vllm-project/vllm/pull/63798) — grammar-masked draft logits, TP MoE collective sharding, sliding-window prefix-cache fix | Closed after review |
+| KTransformers | [#2259](https://github.com/kvcache-ai/ktransformers/pull/2259), [#2261](https://github.com/kvcache-ai/ktransformers/pull/2261), [#2263](https://github.com/kvcache-ai/ktransformers/pull/2263), [#2262](https://github.com/kvcache-ai/ktransformers/pull/2262), [#2265](https://github.com/kvcache-ai/ktransformers/pull/2265), [#2267](https://github.com/kvcache-ai/ktransformers/pull/2267) — AVX2 FP8/INT4 MoE kernels, MXFP4/MXFP8/RAWINT4 conversion, macOS CPU detection, MoE fixes | 3 open · 3 closed |
 
 ## Writing
 
-- [FP4 E2M1 to MXFP4 Conversion Mathematics](https://github.com/YuvrajSinghBhadoria2/fp4-kvcache-llama-cpp/blob/main/upstream-pr/MXFP4_CONVERSION_MATH.md): why Blackwell requires MXFP4 for native FP4 MMA, UE8M0 scale encoding, conversion algorithms
-- [Triton Flash Attention Kernel Walkthrough](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels): kernel structure, online softmax, split-KV parallelism, paged attention block tables
-- [Honest Benchmarking Methodology](https://github.com/YuvrajSinghBhadoria2/inferlast): framework overhead measurement, quantization quality via logit cosine, trust-check for false wins
-
----
+- [BitNet b1.58 on a laptop CPU: a ternary inference engine in C and AVX2](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/ternary-bitnet/) — format, kernel, roofline, thread scaling, parity, and limitations.
+- [LLM Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) — KV-cache quantization, Triton attention kernels, and inference optimization notes.
+- [Triton attention kernel walkthrough](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels) — online softmax, split-KV decoding, and paged attention.
+- [Honest benchmarking methodology](https://github.com/YuvrajSinghBhadoria2/inferlast) — framework overhead, quantization quality, and false-win detection.
 
 ## Experience
 
-**Kipi.ai (a WNS company)**: LLM Inference & GPU Kernel Engineer (Jun 2026 - Present)
-Multi-GPU serving, GPU scheduling, and Triton kernels for an enterprise client.
+**Kipi.ai (WNS) — client: Cisco** · LLM Inference & GPU Kernel Engineer · Jun 2026 – Present  
+Multi-GPU serving, GPU scheduling, and Triton kernels for enterprise LLM inference.
 
-**Bank of America**: ML Engineer, LLM Inference (Jun 2025 - May 2026)
-LLM serving optimization: vLLM / TensorRT-LLM deployment, quantization, latency and cost reduction.
+**Bank of America** · ML Engineer, LLM Inference · Jun 2025 – May 2026  
+vLLM scheduler/KV-cache optimization, latency/cost reduction, and production benchmarking.
 
-**PolicyBazaar**: ML Engineer (Feb 2025 - May 2025)
-LLM fine-tuning and low-latency deployment for insurance support.
+**PolicyBazaar** · ML Engineer · Feb 2025 – May 2025  
+LLM fine-tuning and low-latency deployment for insurance support workflows.
 
-**Infosys**: Data Scientist (Dec 2022 - Feb 2025)
+**Infosys** · Data Scientist · Dec 2022 – Feb 2025  
 Production ML pipelines and model benchmarking for enterprise clients.
 
----
+## Currently
 
-## Seeking
-
-**Senior / Staff Inference Optimization Engineer** at companies building LLM serving infrastructure, custom AI silicon, or compiler stacks. Remote / Hybrid.
-
----
-
-## Connect
-
-[LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) • [Email](mailto:yuvrajsinghbhado2030@gmail.com)
+Open to **LLM Inference Engineer / GPU Kernel Engineer / ML Systems Engineer** roles — remote or hybrid/global.  
+If you're building inference infrastructure, I'd be glad to connect.
