@@ -2,15 +2,26 @@
 
 **LLM Inference & GPU Kernel Engineer** · Gurgaon, India · open to remote/global roles
 
-I work on making LLM serving faster, cheaper, and measurable — from Triton/CUDA kernels and KV-cache paths to from-scratch CPU inference engines. 4+ years across production ML, LLM serving, and GPU performance work. Merged upstream fixes in **vLLM**, **LightLLM**, and **rekursiv-ai/priml**.
+I optimize production LLM serving and write low-level kernels. 4+ years across vLLM, SGLang, TensorRT-LLM, CUDA/Triton, KV-cache, quantization, and speculative decoding. I care about measurable wins, reproducible benchmarks, and explicit caveats.
 
-[LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
+[Resume](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_Resume.pdf) · [LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
 
 **Stack:** Python, C/C++, CUDA, Triton, PyTorch · vLLM, SGLang, TensorRT-LLM, llama.cpp · PagedAttention, continuous batching, KV-cache, speculative decoding, FP8/INT8/INT4 · Nsight Systems/Compute, roofline analysis, Kubernetes/Docker.
 
 ---
 
-## Selected Work
+## Selected Impact
+
+| Area | Result | Context |
+|---|---:|---|
+| Production latency & cost | **p95 800 ms → <300 ms (−62%)**; serving cost **−25%** | vLLM scheduler + KV-cache work for a 10k+ user assistant, Bank of America |
+| GPU fleet efficiency | **32-GPU utilization 36% → 74%** | Kubernetes bin-packing and workload scheduling, Kipi.ai / Cisco |
+| Multi-GPU decode | **p95 decode latency −42%** vs TP=2 | Llama-3.3-70B, TP=4, H100 + NVLink |
+| Kernel latency | **0.42 ms → 0.14 ms (3.0×)** | Fused Triton RMSNorm + RoPE, H100 |
+| Disaggregated serving | **TPOT p99 −34%**; SLO goodput **1.6×** | TP=4 prefill + TP=4 decode, TPOT ≤40 ms SLO |
+| Throughput & occupancy | **peak throughput +40%**; SM occupancy **48% → 70%**; L2 hit rate **52% → 84%** | chunked prefill, CUDA graphs, FP8, Nsight profiling |
+
+## Selected Projects
 
 | Project | What it is | Evidence |
 |---|---|---|
@@ -21,17 +32,6 @@ I work on making LLM serving faster, cheaper, and measurable — from Triton/CUD
 | **[Torchless](https://github.com/YuvrajSinghBhadoria2/torchless)** | From-scratch CPU AVX2 Q8_0/Q4_0 decode engine in ~1k lines of C, no torch/ggml/BLAS. | 64/64 and 62/64 greedy-parity checks; ~1.10–1.16× vs llama.cpp CPU (135M); Q4_0 1.60× over Q8_0. |
 
 Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU-first inference optimizer with honest benchmarking (91 tests, PyPI); **[speculative-decoding-engine](https://github.com/YuvrajSinghBhadoria2/speculative-decoding-engine)** — distribution-preserving speculative decoding with n-gram drafting.
-
-## Benchmarks
-
-| Metric | Baseline | Result | Context |
-|---|---:|---:|---|
-| Prefill memory, 4K context | 4.46 GB (naive) | 0.44 GB (~10.2× less) | Triton FA2-style prefill, T4 |
-| Decode latency, 1K context | 1.14 ms (1 split) | 0.40 ms | Split-KV flash decoding, 32 splits, T4 |
-| Spec decode under JSON schema | 0.97× vs no-spec | 1.44 → 1.97 accept/proposal; up to 1.31× TPOT | xgrammar-masked EAGLE3, A100 80GB |
-| vLLM serving, Qwen2.5-7B | — | 84% MFU prefill @8K; 12.5 ms ITL decode (~60% HBM) | A100 80GB, roofline analysis |
-| BitNet b1.58 CPU decode | — | 13.79 tok/s; 16.24 GB/s; ~85% DRAM wall | i7-9750H, 1.18 GB/token |
-| CPU decode vs llama.cpp | llama.cpp | ~1.10–1.16× (135M); Q4_0 1.60× over Q8_0 | Torchless, C + AVX2, 4 threads |
 
 > **Hardware context:** kernel benchmarks on NVIDIA T4; serving and speculative-decoding experiments on A100 80GB and 2×T4; CPU engines on an i7-9750H. Results are measured unless marked otherwise.
 
@@ -64,6 +64,8 @@ LLM fine-tuning and low-latency deployment for insurance support workflows.
 
 **Infosys** · Data Scientist · Dec 2022 – Feb 2025  
 Production ML pipelines and model benchmarking for enterprise clients.
+
+**Education:** B.Tech in Computer Science and Engineering, Rustamji Institute of Technology (2018–2022), CGPA 8.57/10.
 
 ## Currently
 
