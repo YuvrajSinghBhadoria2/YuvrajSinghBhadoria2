@@ -21,15 +21,15 @@ I optimize production LLM serving and write low-level kernels. 4+ years across v
 | Disaggregated serving | **TPOT p99 −34%**; SLO goodput **1.6×** | TP=4 prefill + TP=4 decode, TPOT ≤40 ms SLO |
 | Throughput & occupancy | **peak throughput +40%**; SM occupancy **48% → 70%**; L2 hit rate **52% → 84%** | chunked prefill, CUDA graphs, FP8, Nsight profiling |
 
-## Selected Projects
+## Flagship Projects (pinned)
 
-| Project | What it is | Evidence |
-|---|---|---|
-| **[Triton Attention Kernels](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels)** | Fused FlashAttention-2-style prefill, split-KV flash decoding, and paged-KV attention (GQA-aware), validated against PyTorch SDPA from 1K to 16K context. | ~10.2× less prefill memory at 4K (4.46 GB → 0.44 GB); split-KV decode 1.14 ms → 0.40 ms on T4; naive attention OOMs at 8K. |
-| **[Grammar-Aware Speculative Decoding](https://github.com/YuvrajSinghBhadoria2/grammar-spec-decode)** | Diagnosed why speculative decoding collapses under JSON-schema constraints and fixed it by masking EAGLE3 draft logits with the xgrammar bitmask. | Acceptance 1.44 → 1.97 tokens/proposal (+36.5%); TPOT up to 1.31× vs unmasked; restores output validity on hard schemas. |
-| **[LLM Serving Performance: Roofline to SLO](https://github.com/YuvrajSinghBhadoria2/vllm-inference-profiling)** | Roofline-to-SLO profiling of vLLM serving for Qwen2.5-7B on A100 80GB. | Prefill 84% MFU at 8K; decode 12.5 ms ITL (~60% of HBM peak); at concurrency 64, 18 of 26 ms/step was CPU engine overhead. |
-| **[Ternary](https://github.com/YuvrajSinghBhadoria2/ternary)** | From-scratch BitNet b1.58 2B inference engine in C + AVX2: GGUF I2_S parser, ternary GEMV, full transformer forward pass, no PyTorch/ggml/GPU. | 13.79 tok/s on i7-9750H; 16.24 GB/s effective (~85% of measured DRAM wall); parity `r=1.000000000000`, max \|Δ\|=4.77e-7. |
-| **[Torchless](https://github.com/YuvrajSinghBhadoria2/torchless)** | From-scratch CPU AVX2 Q8_0/Q4_0 decode engine in ~1k lines of C, no torch/ggml/BLAS. | 64/64 and 62/64 greedy-parity checks; ~1.10–1.16× vs llama.cpp CPU (135M); Q4_0 1.60× over Q8_0. |
+| Project | What it is | Evidence | Write-up |
+|---|---|---|---|
+| **[Torchless](https://github.com/YuvrajSinghBhadoria2/torchless)** | From-scratch CPU AVX2 Q8_0/Q4_0 LLM decode engine in C (no PyTorch/ggml/BLAS). | 64/64 and 62/64 greedy-parity checks; ~1.10–1.16× vs llama.cpp CPU (135M); Q4_0 1.60× over Q8_0. | [Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/torchless/) |
+| **[Grammar-Aware Speculative Decoding](https://github.com/YuvrajSinghBhadoria2/grammar-spec-decode)** | Diagnosed why speculative decoding collapses under JSON-schema constraints and fixed it by masking EAGLE3 draft logits with the xgrammar bitmask. | Acceptance 1.44 → 1.97 tok/propose (+36.5%); TPOT up to 1.31× vs unmasked (reported setup); restores validity on hard schemas. | [Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/grammar-spec-decode/) |
+| **[LLM Serving Performance: Roofline to SLO](https://github.com/YuvrajSinghBhadoria2/vllm-inference-profiling)** | Roofline-to-SLO profiling of vLLM serving for Qwen2.5-7B on A100 80GB. | Prefill 84% MFU at 8K; decode 12.5 ms ITL (~60% of HBM peak); at c=64, 18 of 26 ms/step was CPU engine overhead. | [Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/vllm-inference-profiling/) |
+| **[Ternary](https://github.com/YuvrajSinghBhadoria2/ternary)** | From-scratch BitNet b1.58 2B inference engine in C + AVX2 (GGUF I2_S, ternary GEMV, full forward pass). | 13.79 tok/s on i7-9750H; 16.24 GB/s effective (~85% of measured DRAM wall); parity `r=1.000000000000`, max \|Δ\|=4.77e-7. | [Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/ternary-bitnet/) |
+| **[Triton Attention Kernels](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels)** | Fused FlashAttention-2-style prefill, split-KV flash decoding, and paged-KV attention (GQA-aware), validated against PyTorch SDPA from 1K to 16K. | ~10.2× less prefill memory at 4K (4.46 GB → 0.44 GB); split-KV decode 1.14 ms → 0.40 ms on T4; naive attention OOMs at 8K. | [Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/triton-attention-kernels/) |
 
 Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU-first inference optimizer with honest benchmarking (91 tests, PyPI); **[speculative-decoding-engine](https://github.com/YuvrajSinghBhadoria2/speculative-decoding-engine)** — distribution-preserving speculative decoding with n-gram drafting.
 
@@ -69,5 +69,5 @@ Production ML pipelines and model benchmarking for enterprise clients.
 
 ## Currently
 
-Open to **LLM Inference Engineer / GPU Kernel Engineer / ML Systems Engineer** roles — remote or hybrid/global.  
-If you're building inference infrastructure, I'd be glad to connect.
+Open to **LLM Inference Optimization / LLM Inference Engineer / AI Infra (Inference) / ML Systems Engineer** roles — remote or hybrid/global.  
+I focus on measurable performance wins, reproducible benchmarks, and clear limits. If you're building inference infrastructure, I'd be glad to connect.
