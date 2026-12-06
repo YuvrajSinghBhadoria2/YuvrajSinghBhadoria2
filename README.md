@@ -8,6 +8,12 @@ I optimize production LLM serving and write low-level kernels. 4+ years across v
 
 **Stack:** Python, C/C++, CUDA, Triton, PyTorch · vLLM, SGLang, TensorRT-LLM, llama.cpp · PagedAttention, continuous batching, KV-cache, speculative decoding, FP8/INT8/INT4 · Nsight Systems/Compute, roofline analysis, Kubernetes/Docker.
 
+## Focus
+
+- **Serving performance:** TTFT/TPOT/goodput, continuous batching, KV-cache behavior, quantization, speculative decoding.
+- **Low-level kernels/systems:** Triton/CUDA attention kernels, CPU AVX2 inference paths, roofline-driven optimization.
+- **Working style:** baseline first, fixed setup, measured before/after, reproducible artifacts, explicit limits.
+
 ---
 
 ## Selected Impact
@@ -46,10 +52,17 @@ Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU
 
 ## Writing
 
-- [BitNet b1.58 on a laptop CPU: a ternary inference engine in C and AVX2](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/ternary-bitnet/) — format, kernel, roofline, thread scaling, parity, and limitations.
-- [LLM Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) — KV-cache quantization, Triton attention kernels, and inference optimization notes.
-- [Triton attention kernel walkthrough](https://github.com/YuvrajSinghBhadoria2/triton-attention-kernels) — online softmax, split-KV decoding, and paged attention.
-- [Honest benchmarking methodology](https://github.com/YuvrajSinghBhadoria2/inferlast) — framework overhead, quantization quality, and false-win detection.
+**Blog series:** [yuvrajsinghbhadoria2.github.io/llm-inference-blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/)
+
+- [Torchless: Q8_0/Q4_0 CPU inference in C + AVX2](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/torchless/) — from-scratch decode path, memory-bandwidth roofline, parity checks, and limits.
+- [BitNet b1.58 on a laptop CPU](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/ternary-bitnet/) — GGUF I2_S format, AVX2 ternary GEMV, roofline, thread scaling, parity.
+- [Grammar-aware speculative decoding](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/grammar-spec-decode/) — xgrammar-masked EAGLE3 drafting for JSON/tool-calling; measured gains and negative results.
+- [LLM serving performance: roofline to SLO](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/vllm-inference-profiling/) — prefill/decode roofline, concurrency scaling, and CPU overhead on A100 + vLLM.
+- [The three attention kernels behind LLM inference](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/triton-attention-kernels/) — fused prefill, split-KV decode, paged-KV attention in Triton.
+- [KV-cache quantization: the experiments](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/kv-cache-quant/) — FP16/INT8/INT4/2-bit tradeoffs, KIVI-style layout, quality checks.
+- [Why LLM inference is expensive](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/inference-basics/) — prefill vs decode, memory bandwidth, and KV cache.
+
+**Notes:** I include setup, raw measurements/artifacts where available, and explicit limits.
 
 ## Experience
 
