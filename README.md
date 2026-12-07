@@ -43,31 +43,22 @@ Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU
 
 ## Open Source
 
-### Merged upstream PRs (9)
+### Merged
 
 | Repo | PR | Contribution |
 |---|---|---|
 | vllm-project/vllm | [#57035](https://github.com/vllm-project/vllm/pull/57035) | Treat `max_tokens` as an output upper bound, not an input-space reservation |
 | ModelTC/LightLLM | [#1547](https://github.com/ModelTC/LightLLM/pull/1547) | Guard `thinker_config` text-config lookup |
 | fla-org/flash-linear-attention | [#1837](https://github.com/fla-org/flash-linear-attention/pull/1837) | Correct `prepare_sequence_ids` for zero-length sequences |
-| rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556) | FP4 (E2M1) KV-cache rows, token agreement, cache-ladder results |
-| rekursiv-ai/priml | [#557](https://github.com/rekursiv-ai/priml/pull/557) | Fused Triton attention over packed FP4 cache |
-| rekursiv-ai/priml | [#516](https://github.com/rekursiv-ai/priml/pull/516) | INT8 KV-cache experiment |
-| rekursiv-ai/priml | [#485](https://github.com/rekursiv-ai/priml/pull/485) | Inference baseline experiment |
-| rekursiv-ai/priml | [#379](https://github.com/rekursiv-ai/priml/pull/379) | Price a decode step from KV-cache geometry |
-| rekursiv-ai/priml | [#378](https://github.com/rekursiv-ai/priml/pull/378) | Name PCIe form factors in the cost device table |
+| rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556), [#557](https://github.com/rekursiv-ai/priml/pull/557), +3 more | FP4/INT8 KV-cache experiments, fused Triton FP4 attention, cost utilities (5 merged PRs) |
 
-### Open upstream PRs (inference / kernels)
+### Open
 
-| Repo | PR | Focus | Status |
-|---|---|---|---|
-| NVIDIA/TransformerEngine | [#3988](https://github.com/NVIDIA/TransformerEngine/pull/3988) | Validate `num_cols` divisibility in permutation index kernels; 4 regression tests | MERGEABLE |
-| flashinfer-ai/flashinfer | [#10328](https://github.com/flashinfer-ai/flashinfer/pull/10328) | Treat `+inf` as non-sentinel in `OnlineSoftmax`; regression test | MERGEABLE |
-| flashinfer-ai/flashinfer | [#10488](https://github.com/flashinfer-ai/flashinfer/pull/10488) | Make CUTLASS fused MoE tuning config call-local; CPU regression test | Open |
-| ModelTC/LightLLM | [#1782](https://github.com/ModelTC/LightLLM/pull/1782) | Honor `x_stride1` in RMSNorm normalize pass | MERGEABLE |
-| sgl-project/sglang | [#55794](https://github.com/sgl-project/sglang/pull/55794) | Fix Mamba `extra_buffer_lazy` peak slot ratio | Open |
-
-Also open: LiteLLM [#56275](https://github.com/BerriAI/litellm/pull/56275) (accept `24:00` as end of day in off-peak pricing hours).
+| Repo | PR | Focus |
+|---|---|---|
+| NVIDIA/TransformerEngine | [#3988](https://github.com/NVIDIA/TransformerEngine/pull/3988) | Validate `num_cols` divisibility in permutation index kernels |
+| flashinfer-ai/flashinfer | [#10328](https://github.com/flashinfer-ai/flashinfer/pull/10328) | Treat `+inf` as non-sentinel in `OnlineSoftmax` |
+| ModelTC/LightLLM | [#1782](https://github.com/ModelTC/LightLLM/pull/1782) | Honor `x_stride1` in RMSNorm normalize pass |
 
 ## Writing
 
