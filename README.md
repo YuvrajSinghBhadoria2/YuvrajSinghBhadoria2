@@ -41,24 +41,12 @@ Also: **[inferlast](https://github.com/YuvrajSinghBhadoria2/inferlast)** — CPU
 
 > **Hardware context:** kernel benchmarks on NVIDIA T4; fused RMSNorm + RoPE on AMD MI300X; serving experiments on A100 80GB, H100, and 8× AMD MI300X; CPU engines on an i7-9750H. Results are measured unless marked otherwise.
 
-## Open Source
+## Selected Open Source
 
-### Merged
-
-| Repo | PR | Contribution |
-|---|---|---|
-| vllm-project/vllm | [#57035](https://github.com/vllm-project/vllm/pull/57035) | Treat `max_tokens` as an output upper bound, not an input-space reservation |
-| ModelTC/LightLLM | [#1547](https://github.com/ModelTC/LightLLM/pull/1547) | Guard `thinker_config` text-config lookup |
-| fla-org/flash-linear-attention | [#1837](https://github.com/fla-org/flash-linear-attention/pull/1837) | Correct `prepare_sequence_ids` for zero-length sequences |
-| rekursiv-ai/priml | [#556](https://github.com/rekursiv-ai/priml/pull/556), [#557](https://github.com/rekursiv-ai/priml/pull/557), +3 more | FP4/INT8 KV-cache experiments, fused Triton FP4 attention, cost utilities (5 merged PRs) |
-
-### Open
-
-| Repo | PR | Focus |
-|---|---|---|
-| NVIDIA/TransformerEngine | [#3988](https://github.com/NVIDIA/TransformerEngine/pull/3988) | Validate `num_cols` divisibility in permutation index kernels |
-| flashinfer-ai/flashinfer | [#10328](https://github.com/flashinfer-ai/flashinfer/pull/10328) | Treat `+inf` as non-sentinel in `OnlineSoftmax` |
-| ModelTC/LightLLM | [#1782](https://github.com/ModelTC/LightLLM/pull/1782) | Honor `x_stride1` in RMSNorm normalize pass |
+- [vLLM #57035](https://github.com/vllm-project/vllm/pull/57035) — treat `max_tokens` as an output upper bound, not an input-space reservation.
+- [LightLLM #1547](https://github.com/ModelTC/LightLLM/pull/1547) — guard `thinker_config` text-config lookup.
+- [flash-linear-attention #1837](https://github.com/fla-org/flash-linear-attention/pull/1837) — correct `prepare_sequence_ids` for zero-length sequences.
+- [priml #556](https://github.com/rekursiv-ai/priml/pull/556) / [#557](https://github.com/rekursiv-ai/priml/pull/557) — FP4/INT8 KV-cache experiments, fused Triton FP4 attention, and cost utilities (5 merged PRs).
 
 ## Writing
 
@@ -93,4 +81,4 @@ Production ML pipelines and model benchmarking for enterprise clients.
 ## Currently
 
 Open to **LLM Inference Engineer / LLM Inference Optimization / AI Infra (Inference) / ML Systems Engineer** roles — remote or hybrid/global.  
-I focus on measurable performance wins, reproducible benchmarks, and clear limits. If you're building inference infrastructure, send a role link and one PR that matters to your team.
+I focus on measurable performance wins, reproducible benchmarks, and clear limits. If you're building inference infrastructure, I'd be glad to connect.
