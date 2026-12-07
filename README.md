@@ -4,7 +4,7 @@
 
 I optimize production LLM serving and write low-level kernels. 4+ years across vLLM, SGLang, TensorRT-LLM, CUDA/Triton, KV-cache, quantization, and speculative decoding. I care about measurable wins, reproducible benchmarks, and explicit caveats.
 
-[Resume](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_Resume.pdf) · [LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
+[Resume](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_LLM_Inference_resume.pdf) · [LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
 
 **Stack:** Python, C/C++, CUDA, Triton, PyTorch · vLLM, SGLang, TensorRT-LLM, llama.cpp · PagedAttention, continuous batching, KV-cache, speculative decoding, FP8/INT8/INT4 · Nsight Systems/Compute, roofline analysis, Kubernetes/Docker.
 
