@@ -4,7 +4,7 @@
 
 I build and evaluate post-training pipelines for LLMs (SFT/GRPO, verifier-driven RL) and optimize LLM inference systems (vLLM, CUDA/Triton, KV cache, speculative decoding). I care about measurable results, reproducible runs, and explicit caveats.
 
-[Resume (Post-Training/Inference)](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_LLM_Inference_resume_posttraining.pdf) · [Resume (Inference)](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_LLM_Inference_resume.pdf) · [LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
+[Resume](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_LLM_Inference_resume_posttraining.pdf) · [LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
 
 **Core stack:** Python, PyTorch, Hugging Face Transformers, TRL, PEFT/LoRA, FSDP · SFT, DPO, GRPO, RLVR · vLLM, PagedAttention, KV cache, continuous batching, speculative decoding, quantization (FP8/INT8) · CUDA/Triton, Nsight, roofline profiling · Linux, Docker, Kubernetes · lm-eval, Locust, pytest, Git
 
