@@ -6,13 +6,14 @@ I build and evaluate post-training pipelines for LLMs (SFT/GRPO, verifier-driven
 
 [Resume](https://github.com/YuvrajSinghBhadoria2/YuvrajSinghBhadoria2/blob/main/Yuvraj_Singh_Bhadoria_LLM_Inference_resume_posttraining.pdf) · [LinkedIn](https://linkedin.com/in/yuvraj-singh-bhadoria) · [Email](mailto:yuvrajsinghbhado2030@gmail.com) · [Inference Blog](https://yuvrajsinghbhadoria2.github.io/llm-inference-blog/) · [GitHub](https://github.com/YuvrajSinghBhadoria2)
 
-**Core stack:** Python, PyTorch, Hugging Face Transformers, TRL, PEFT/LoRA, FSDP · SFT, DPO, GRPO, RLVR · vLLM, PagedAttention, KV cache, continuous batching, speculative decoding, quantization (FP8/INT8) · CUDA/Triton, Nsight, roofline profiling · Linux, Docker, Kubernetes · lm-eval, Locust, pytest, Git
+**Core stack:** Python, PyTorch, Hugging Face Transformers, TRL, PEFT/LoRA, FSDP · SFT, DPO, GRPO, RLVR · deterministic verifiers/evals, reward design, dataset curation · vLLM, KV cache, continuous batching, speculative decoding, quantization (FP8/INT8) · CUDA, Triton, Nsight, roofline profiling · Linux, Docker, Kubernetes · lm-eval, pytest, Git
 
 ## Focus
 
-- **Post-training / RLVR:** SFT and GRPO pipelines with deterministic verifiers, fixed evals, quality gates, and honest failure analysis.
-- **Inference systems:** TTFT/TPOT/throughput, continuous batching, KV-cache behavior, quantization, speculative decoding.
-- **Low-level systems:** Triton/CUDA kernels, CPU AVX2 inference paths, roofline-driven optimization.
+- **Post-training / RLVR:** SFT/DPO/GRPO pipelines with deterministic verifiers, reward shaping, SFT quality gates, and fixed evals (reproducible, no LLM judge).
+- **RL systems & evaluation:** trajectory/data generation, per-case failure analysis, regression gates, and honest run reporting.
+- **Inference systems:** vLLM serving performance (TTFT/TPOT/throughput), KV-cache/prefix caching, batching, speculative decoding, quantization.
+- **GPU / systems:** CUDA/Triton kernels, Nsight profiling, and performance debugging.
 - **Working style:** baseline first, fixed setup, measured before/after, reproducible artifacts, explicit limits.
 
 ---
